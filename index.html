@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNow — E-Commerce Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="promo-strip">⚡ FLASH SALE — Diskon hingga 70%! Gratis Ongkir min. belanja Rp50.000 &nbsp;|&nbsp; Kode: SHOPNOW10</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" onclick="resetPage()">Shop<span>Now</span></a>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Cari produk..." autocomplete="off" onkeyup="handleSearch(event)">
+      <button class="search-btn" onclick="doSearch()">🔍 Cari</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="toggleTheme()"><span class="nb-icon" id="themeIcon">🌙</span><span class="nb-label">Tema</span></button>
+      <button class="nav-btn" onclick="openWishlist()"><span class="nb-icon">❤️</span><span class="nb-label">Wishlist</span><span class="nav-badge" id="wishBadge">0</span></button>
+      <button class="nav-btn" onclick="openOrderHistory()"><span class="nb-icon">📋</span><span class="nb-label">Pesanan</span><span class="nav-badge" id="orderBadge" style="background:#2563EB;">0</span></button>
+      <button class="nav-btn" onclick="openCart()"><span class="nb-icon">🛒</span><span class="nb-label">Keranjang</span><span class="nav-badge" id="cartBadge">0</span></button>
+      <button class="nav-btn" onclick="openAuth()"><span class="nb-icon">👤</span><span class="nb-label" id="userLabel">Masuk</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="cat-bar">
+  <div class="cat-inner" id="catBar">
+    <span class="cat-link active" onclick="setCategory('Semua',this)">🏠 Semua</span>
+    <span class="cat-link" onclick="setCategory('Elektronik',this)">📱 Elektronik</span>
+    <span class="cat-link" onclick="setCategory('Kecantikan',this)">💄 Kecantikan</span>
+    <span class="cat-link" onclick="setCategory('Fashion',this)">👗 Fashion</span>
+    <span class="cat-link" onclick="setCategory('Hobi & Musik',this)">🎹 Hobi & Musik</span>
+    <span class="cat-link" onclick="setCategory('Hewan Peliharaan',this)">🐾 Hewan Peliharaan</span>
+    <span class="cat-link" onclick="setCategory('Properti',this)">🏡 Properti</span>
+  </div>
+</div>
+
+<div class="main">
+  <aside class="sidebar">
+    <div class="filter-card">
+      <div class="filter-title">Urutkan</div>
+      <select id="sortSelect" class="filter-select" onchange="applyFilters()">
+        <option value="populer">🔥 Terpopuler</option>
+        <option value="termurah">💰 Termurah</option>
+        <option value="termahal">💎 Termahal</option>
+        <option value="terbaru">🆕 Terbaru</option>
+        <option value="rating">⭐ Rating Tertinggi</option>
+      </select>
+    </div>
+    <div class="filter-card">
+      <div class="filter-title">Filter Harga</div>
+      <input type="number" id="minPrice" class="filter-input" placeholder="Min (Rp)" oninput="applyFilters()">
+      <input type="number" id="maxPrice" class="filter-input" placeholder="Max (Rp)" oninput="applyFilters()">
+    </div>
+    <div class="filter-card">
+      <div class="filter-title">Rating Minimal</div>
+      <div class="rating-group">
+        <label class="rating-option"><input type="radio" name="ratingFilter" value="0" checked onchange="applyFilters()"> Semua</label>
+        <label class="rating-option"><input type="radio" name="ratingFilter" value="4" onchange="applyFilters()"> ⭐ 4.0+</label>
+        <label class="rating-option"><input type="radio" name="ratingFilter" value="4.5" onchange="applyFilters()"> ⭐ 4.5+</label>
+        <label class="rating-option"><input type="radio" name="ratingFilter" value="4.8" onchange="applyFilters()"> ⭐ 4.8+</label>
+      </div>
+    </div>
+    <div class="filter-card">
+      <button class="btn-filter" onclick="resetFilters()">🔄 Reset Filter</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="flash-banner">
+      <div class="fb-left">
+        <div class="fb-badge">⚡ FLASH SALE HARI INI</div>
+        <div class="fb-title">Belanja Makin Hemat,<br>Diskon Gila-gilaan!</div>
+        <div class="fb-sub">Ribuan produk pilihan dengan harga terbaik.</div>
+        <button class="btn-flash" onclick="setCategory('Elektronik', document.querySelectorAll('.cat-link')[1])">Belanja Sekarang →</button>
+      </div>
+      <div class="fb-right">
+        <div style="color:rgba(255,255,255,.7);font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;">BERAKHIR DALAM</div>
+        <div class="countdown">
+          <div class="cd-block"><div class="cd-num" id="cdH">00</div><div class="cd-label">Jam</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-block"><div class="cd-num" id="cdM">00</div><div class="cd-label">Menit</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-block"><div class="cd-num" id="cdS">00</div><div class="cd-label">Detik</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-header">
+      <div class="grid-title" id="gridTitle">✨ Semua Produk</div>
+      <div class="grid-count" id="gridCount"></div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn-load" onclick="loadMore()">Tampilkan Lebih Banyak ↓</button>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="panel" id="cartPanel">
+  <div class="panel-head"><div class="panel-head-title">🛒 Keranjang Belanja</div><button class="btn-x" onclick="closeAll()">✕</button></div>
+  <div class="panel-body" id="cartBody"></div>
+  <div class="panel-foot" id="cartFoot" style="display:none;">
+    <div class="cart-total-row"><span>Total Belanja</span><span id="cartTotalText" style="color:var(--primary);">Rp0</span></div>
+    <button class="btn-checkout" onclick="openCheckout()">Lanjut ke Pembayaran 💳</button>
+  </div>
+</div>
+
+<div class="panel" id="wishPanel">
+  <div class="panel-head"><div class="panel-head-title">❤️ Wishlist Saya</div><button class="btn-x" onclick="closeAll()">✕</button></div>
+  <div class="panel-body" id="wishBody"></div>
+</div>
+
+<div class="panel" id="orderPanel">
+  <div class="panel-head"><div class="panel-head-title">📋 Riwayat Pesanan</div><button class="btn-x" onclick="closeAll()">✕</button></div>
+  <div class="panel-body" id="orderBody"></div>
+</div>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box auth-box">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="auth-icon">👋</div>
+    <div class="auth-title">Masuk ke Akun</div>
+    <div class="auth-sub">Belanja jadi lebih mudah & aman!</div>
+    <div class="form-group"><label class="form-label">Nama / Username</label><input type="text" class="form-field" id="loginName" placeholder="Contoh: Budi Santoso" onkeyup="if(event.key==='Enter')doLogin()"></div>
+    <div class="form-group"><label class="form-label">Kata Sandi</label><input type="password" class="form-field" id="loginPass" placeholder="Minimal 6 karakter" onkeyup="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn-checkout" style="margin-top:8px;" onclick="doLogin()">Masuk Sekarang 🚀</button>
+  </div>
+</div>
+
+<div class="modal" id="profileModal">
+  <div class="modal-box prof-box">
+    <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+    <div class="prof-avatar">👤</div>
+    <div class="prof-name" id="profName">Halo!</div>
+    <div class="prof-sub">Selamat datang kembali di ShopNow.</div>
+    <div style="background:var(--surface2);border-radius:12px;padding:16px;margin-bottom:18px;text-align:left;">
+      <div style="font-size:12px;color:var(--text-muted);font-weight:700;margin-bottom:8px;">RINGKASAN AKUN</div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;"><span>Item di keranjang</span><span id="profCartCount" style="color:var(--primary);">0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:8px;"><span>Item di wishlist</span><span id="profWishCount" style="color:var(--danger);">0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:8px;"><span>Total pesanan</span><span id="profOrderCount" style="color:var(--info);">0</span></div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Keluar Akun 🚪</button>
+  </div>
+</div>
+
+<div class="modal" id="qvModal">
+  <div class="modal-box qv-box" id="qvContent">
+    <button class="modal-close" onclick="closeModal('qvModal')">✕</button>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box ck-box">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <div class="ck-title">💳 Kasir Digital</div>
+    <div class="ck-sub">Lengkapi data pengiriman & pilih metode pembayaran.</div>
+    <div class="ck-grid">
+      <div>
+        <div class="section-label">Data Pengiriman</div>
+        <div class="form-group"><label class="form-label">Nama Penerima</label><input type="text" class="form-field" id="ckName" placeholder="Nama lengkap penerima"></div>
+        <div class="form-group"><label class="form-label">Nomor HP / WhatsApp</label><input type="tel" class="form-field" id="ckPhone" placeholder="08123456789"></div>
+        <div class="form-group"><label class="form-label">Alamat Lengkap</label><textarea class="form-field" id="ckAddress" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kota, Kode Pos"></textarea></div>
+        <div class="form-group"><label class="form-label">Catatan (Opsional)</label><input type="text" class="form-field" id="ckNote" placeholder="Warna, ukuran, dll..."></div>
+        <div class="section-label" style="margin-top:20px;">Metode Pembayaran</div>
+        <div class="pay-methods">
+          <label class="pay-opt selected" onclick="selectPay('whatsapp',this)"><input type="radio" name="payMethod" value="whatsapp" checked><span class="pay-icon">📱</span><div><div class="pay-name">Transfer Bank / E-Wallet</div><div class="pay-desc">Konfirmasi via WhatsApp</div></div></label>
+          <label class="pay-opt" onclick="selectPay('qris',this)"><input type="radio" name="payMethod" value="qris"><span class="pay-icon">📷</span><div><div class="pay-name">QRIS — Scan & Pay</div><div class="pay-desc">Semua dompet digital diterima</div></div></label>
+          <label class="pay-opt" onclick="selectPay('cod',this)"><input type="radio" name="payMethod" value="cod"><span class="pay-icon">🚚</span><div><div class="pay-name">COD (Bayar di Tempat)</div><div class="pay-desc">Bayar saat barang tiba</div></div></label>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Ringkasan Pesanan</div>
+        <div class="ck-summary">
+          <div class="sum-title">🛍️ Detail Pesanan</div>
+          <div id="ckItems"></div>
+          <div class="sum-item"><span>Subtotal</span><span id="ckSubtotal">Rp0</span></div>
+          <div class="sum-item"><span>Ongkir</span><span style="color:var(--success);">GRATIS</span></div>
+          <div class="sum-item"><span>Biaya Layanan</span><span>Rp2.500</span></div>
+          <div class="sum-item total"><span>Total Bayar</span><span class="sum-val" id="ckTotal">Rp0</span></div>
+        </div>
+        <button class="btn-pay" onclick="processPayment()">Bayar Sekarang 🎉</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrisModal">
+  <div class="modal-box qris-box">
+    <button class="modal-close" onclick="closeModal('qrisModal')">✕</button>
+    <div class="qris-title">📷 Bayar dengan QRIS</div>
+    <div class="qris-sub">Scan kode QR menggunakan dompet digital apapun.</div>
+    <div class="qris-img-wrap"><img src="https://yaffblog.wordpress.com/wp-content/uploads/2026/04/img_3744.jpeg" alt="QRIS" onerror="this.parentNode.innerHTML='<div style=font-size:80px>📷</div>'"></div>
+    <div class="qris-amount" id="qrisAmount">Rp0</div>
+    <div class="qris-note">✅ GoPay, OVO, DANA, ShopeePay, LinkAja, BCA Mobile & semua bank.<br><br>📌 Klik tombol setelah pembayaran berhasil.</div>
+    <button class="btn-qris-done" onclick="confirmQRIS()">✅ Saya Sudah Bayar!</button>
+  </div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="modal-box success-box">
+    <div class="success-header">
+      <div class="sh-icon">🎉</div>
+      <h2>Pesanan Berhasil!</h2>
+      <p id="successSubtitle">Terima kasih telah berbelanja di ShopNow</p>
+    </div>
+    <div class="success-body">
+      <div id="orderInfoRows"></div>
+      <div id="receiptPreviewWrap">
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin:18px 0 10px;display:flex;align-items:center;gap:8px;">Pratinjau Struk <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+        <div class="receipt-preview" id="receiptPreview"></div>
+      </div>
+      <div class="struk-actions" style="flex-wrap: wrap;">
+        <button class="btn-struk primary" style="background:#E11D48; color: white;" onclick="downloadReceiptPDF()">📄 Download PDF</button>
+        <button class="btn-struk primary" onclick="downloadReceiptTXT()">⬇️ TXT</button>
+        <button class="btn-struk secondary" onclick="downloadReceiptHTML()">🌐 HTML</button>
+        <button class="btn-struk success" onclick="shareReceiptWA()">📱 Kirim WA</button>
+      </div>
+      <button class="btn-pay" style="margin-top:14px;background:var(--surface2);color:var(--text);box-shadow:none;" onclick="closeModal('successModal')">Lanjut Belanja 🛍️</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
